@@ -1,0 +1,19 @@
+# Build artifacts
+build/
+out/
+
+# Local sources (optional; remove if you want to commit src/)
+# src/
+
+# Docker/Compose
+.env
+.env.local
+.env.*.local
+*.env
+*.log
+
+# OS/editor
+.DS_Store
+.vscode/
+__pycache__/
+*.pyc

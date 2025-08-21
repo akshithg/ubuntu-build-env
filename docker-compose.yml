@@ -1,0 +1,32 @@
+version: "3.9"
+
+services:
+  buildenv:
+    container_name: ubuntu-build-env
+    image: ubuntu-build-env:jammy
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        BUILDER_UID: ${BUILDER_UID:-1000}
+        BUILDER_GID: ${BUILDER_GID:-1000}
+        BUILDER_USER: ${BUILDER_USER:-builder}
+        BUILDER_GROUP: ${BUILDER_GROUP:-builder}
+    working_dir: /work
+    environment:
+      SRC_DIR: /work/src
+      BUILD_DIR: /work/build
+      OUT_DIR: /work/out
+      LANG: C.UTF-8
+      LC_ALL: C.UTF-8
+      TZ: ${TZ:-UTC}
+    volumes:
+      - ${SRC_DIR_HOST:-./src}:/work/src:rw
+      - ${BUILD_DIR_HOST:-./build}:/work/build:rw
+      - ${OUT_DIR_HOST:-./out}:/work/out:rw
+    tty: true
+    stdin_open: true
+    # cap_add:
+    #   - SYS_PTRACE
+    # security_opt:
+    #   - seccomp:unconfined
