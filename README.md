@@ -1,27 +1,36 @@
-# Dockerized Ubuntu Build Env
+# Dockerized Ubuntu Build Env (22.04)
 
-## Ubuntu 22.04 build env
+Tiny Docker Compose setup for a reproducible Ubuntu 22.04 build environment. It mounts your project into `/work` and runs as a non-root user that can match your host UID/GID to avoid permission issues.
 
-Docker Compose environment for building tools like QEMU and the Linux kernel. Add your packages in the commented apt-get section of `Dockerfile`.
+Add your build packages in the commented apt-get section of `Dockerfile`.
 
-Inside the container:
+## Prerequisites
 
-- /work/src — sources
-- /work/build — build tree
-- /work/out — artifacts
+- Docker and Docker Compose Plugin
+- macOS/Linux/Windows (WSL)
 
-Quick start:
+## Quick start
+
+Optional: align container user with your host IDs to avoid root-owned files:
 
 ```sh
-cp .env.sample .env    # optional
-make up                # build + start
-make shell             # open a shell
-make down              # stop
-make clean             # remove host build/ and out/
+cp .env.sample .env
+echo "BUILDER_UID=$(id -u)" >> .env
+echo "BUILDER_GID=$(id -g)" >> .env
 ```
 
-Mounts (host -> container):
+Build and use:
 
-- ./src -> /work/src
-- ./build -> /work/build
-- ./out -> /work/out
+```sh
+make up        # build + start
+make shell     # open a bash shell inside the container
+make down      # stop
+make clean     # remove host build/ and out/
+```
+
+Extras:
+
+```sh
+make rebuild   # force rebuild without cache
+make print-ids # show suggested BUILDER_UID/GID
+```
